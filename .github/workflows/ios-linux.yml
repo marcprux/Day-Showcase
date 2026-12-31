@@ -1,0 +1,42 @@
+# Copyright © The Daybrite Project
+# SPDX-License-Identifier: MPL-2.0
+#
+# The iOS jobs of ci.yml on Linux runners, through marcprux/actions' `ios-linux` and the Day in
+# marcprux/day that supports it.
+name: ios-linux
+
+on:
+  workflow_dispatch:
+    inputs:
+      scripts:
+        description: The dayscripts to run
+        type: string
+        default: dayscript/walkthrough.yaml dayscript/layout-reactive.yaml dayscript/list.yaml dayscript/speech.yaml dayscript/tree.yaml dayscript/network.yaml dayscript/async-data.yaml dayscript/sidebar-sections.yaml dayscript/map.yaml
+      themes:
+        type: string
+        default: light dark
+      locales:
+        type: string
+        default: en fr ar zh-CN
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    uses: marcprux/actions/.github/workflows/dayapp.yml@v1
+    permissions:
+      contents: write
+      actions: read
+      pages: write
+      id-token: write
+    with:
+      targets: ios-uikit
+      ios-linux: only
+      day-deps: main
+      day-git: https://github.com/marcprux/day.git
+      preflight-checks: fmt
+      scripts: ${{ inputs.scripts }}
+      themes: ${{ inputs.themes }}
+      locales: ${{ inputs.locales }}
+      deploy-website: "false"
