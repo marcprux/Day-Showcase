@@ -8,6 +8,10 @@ name: ios-linux
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: Run the iOS jobs on Linux only, or beside the macOS ones
+        type: choice
+        options: [only, also]
       scripts:
         description: The dayscripts to run
         type: string
@@ -32,7 +36,7 @@ jobs:
       id-token: write
     with:
       targets: ios-uikit
-      ios-linux: only
+      ios-linux: ${{ inputs.mode }}
       day-deps: main
       day-git: https://github.com/marcprux/day.git
       preflight-checks: fmt
